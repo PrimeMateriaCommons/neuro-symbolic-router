@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.lake/
+
+# Timestamped reports archive
+reports/*_20*.md
+reports/*_20*.json

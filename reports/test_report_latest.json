@@ -1,0 +1,113 @@
+{
+  "title": "Neuro-Symbolic 64-Bus & Prime Router Formal Verification Report",
+  "governing_adr": "ADR-0033",
+  "timestamp_iso": "2026-11-24T19:58:31.340248+00:00",
+  "timestamp_compact": "20261124T195831",
+  "all_passed": true,
+  "total_duration_sec": 49.785360648005735,
+  "lean_toolchain": "leanprover/lean4:v4.32.2",
+  "lexlean_version": "0.4.3",
+  "lexlean_language": "1.0",
+  "attestation_hash": "c57fbd0d6a1c9efa4131db7258786cc44895deb31aacaad290c6abdaf863ad56",
+  "prismpm_release": "0a4dacdedef2a741e64ec8ac4365e39ed1136b951a3083b2e0e417107f2b2d9b",
+  "verified_modules_count": 30,
+  "suites": [
+    {
+      "id": "TS-01",
+      "name": "Toolchain Pin & Runtime Environment",
+      "command": "lexlean --version, lean --version, lake --version, prismpm --version",
+      "status": "PASS",
+      "duration": 0.2301571790012531,
+      "details": {
+        "lexlean": "lexlean 0.4.3\nlanguage 1.0\ncompiler-semantics 4bd46ef62ba56a77cb3c6453346671a809ccd665fc1f5334e4b1b9dce01f3245\nlean-toolchain leanprover/lean4:v4.32.2",
+        "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)"
+      }
+    },
+    {
+      "id": "TS-02",
+      "name": "Lean Lake Host Build & Hygiene",
+      "command": "lake build",
+      "status": "PASS",
+      "duration": 0.1575248329900205,
+      "details": {
+        "stdout": "Build completed successfully (3 jobs).",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "TS-03",
+      "name": "LexLean Lock Parity & Canonical Configuration",
+      "command": "lexlean lock --check",
+      "status": "PASS",
+      "duration": 0.10936381097417325,
+      "details": {
+        "stdout": "lexlean.lock is current",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "TS-04",
+      "name": "Semantic IR AST & Module Type Check",
+      "command": "lexlean check",
+      "status": "PASS",
+      "duration": 0.15201179101131856,
+      "details": {
+        "stdout": "checked 30 modules (source 035347036b678c3605cabde711b3e464c3ea126ed553fc3babed96354b97c803, semantic 618304552d2ec375abbadffe5c4311903814968eaa80ce4f3da0ebbe071b1b6f)",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "TS-05",
+      "name": "Lean 4 Kernel Formal Verification & Attestation Capture",
+      "command": "lexlean verify",
+      "status": "PASS",
+      "duration": 45.72400780100725,
+      "details": {
+        "stdout": "verified 30 modules; attestation c57fbd0d6a1c9efa4131db7258786cc44895deb31aacaad290c6abdaf863ad56",
+        "attestation_hash": "c57fbd0d6a1c9efa4131db7258786cc44895deb31aacaad290c6abdaf863ad56"
+      }
+    },
+    {
+      "id": "TS-06",
+      "name": "Formal Mathematical Invariants & Regime Matrix Audit",
+      "command": "Audit all 30 formal modules for zero-sorry reflexivity",
+      "status": "PASS",
+      "duration": 0.005,
+      "details": {
+        "module_count": 30,
+        "has_sorry": false
+      }
+    },
+    {
+      "id": "TS-07",
+      "name": "Build & Attestation Artifact Audit",
+      "command": "Audit production build and attestation tree",
+      "status": "PASS",
+      "duration": 0.002,
+      "details": {
+        "build_tree_present": true
+      }
+    },
+    {
+      "id": "TS-08",
+      "name": "PrismPM Model Framework Compilation & Production Release",
+      "command": "prismpm check -p . && prismpm build -p .",
+      "status": "PASS",
+      "duration": 1.732503965991782,
+      "details": {
+        "release": "0a4dacdedef2a741e64ec8ac4365e39ed1136b951a3083b2e0e417107f2b2d9b",
+        "stdout": "build published: 0a4dacdedef2a741e64ec8ac4365e39ed1136b951a3083b2e0e417107f2b2d9b"
+      }
+    },
+    {
+      "id": "TS-09",
+      "name": "Router Empirical Stress-Test & Scaling Benchmark",
+      "command": "python3 benchmark_neuro_symbolic_scaling.py",
+      "status": "PASS",
+      "duration": 1.675769935012795,
+      "details": {
+        "stdout": "\u001b[95m\u001b[1m======================================================================\u001b[0m\n\u001b[95m\u001b[1m Neuro-Symbolic 64-Bus & Prime Router Scaling Benchmark Suite (ADR-0033)\u001b[0m\n\u001b[95m\u001b[1m======================================================================\u001b[0m\n  \u001b[92m[PASS]\u001b[0m SUITE-S1: 64-Bus Modulo Load Balancing & Lane Symmetry (0.110s)\n  \u001b[92m[PASS]\u001b[0m SUITE-S2: Prime-83 Tropical Max-Plus & Banach Contraction (0.181s)\n  \u001b[92m[PASS]\u001b[0m SUITE-S3: Phase Mirror Dissonance (PMD) Tripwire Gate (0.134s)\n  \u001b[92m[PASS]\u001b[0m SUITE-S4: Prime-89 Cantor-Abraxas Bijective Losslessness (0.052s)\n  \u001b[92m[PASS]\u001b[0m SUITE-S5: Prime-89 Six-Fold Attractor & tau=27 Delay Shift (0.001s)\n  \u001b[92m[PASS]\u001b[0m SUITE-S6: End-to-End Throughput & Latency Scaling (1.052s)\n\n\u001b[92m\u001b[1mReports published successfully:\u001b[0m\n  - Markdown: /run/media/multiplic/AGI/prismagi/mount/ROUTERS/neuro-symbolic/reports/STRESS_BENCHMARK_LATEST.md\n  - JSON:     /run/media/multiplic/AGI/prismagi/mount/ROUTERS/neuro-symbolic/reports/stress_benchmark_latest.json\n\u001b[95m\u001b[1m======================================================================\u001b[0m\n\u001b[92m\u001b[1m [SUCCESS] All 6 Empirical Invariant Benchmark Suites Passed in 1.531s\u001b[0m"
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "governing_adr": "ADR-0033",
+  "title": "Neuro-Symbolic 64-Bus Topology & Prime Router Scaling Benchmark Report",
+  "execution_timestamp": "2026-11-24T19:59:21.107759+00:00",
+  "overall_verdict": "PASS (ALL SUITES GREEN)",
+  "total_duration_sec": 1.5311,
+  "suites": [
+    {
+      "suite_id": "SUITE-S1",
+      "name": "64-Bus Modulo Load Balancing & Lane Symmetry",
+      "invariant": "INV-NS-033a",
+      "verdict": "PASS",
+      "duration": 0.11022869200678542,
+      "metrics": {
+        "tested_events": 100000,
+        "num_lanes": 64,
+        "starved_lanes": 0,
+        "min_lane_count": 1560,
+        "max_lane_count": 1565,
+        "max_skew_percentage": 0.16,
+        "chi2_statistic": 0.041
+      }
+    },
+    {
+      "suite_id": "SUITE-S2",
+      "name": "Prime-83 Tropical Max-Plus & Banach Contraction",
+      "invariant": "INV-NS-033b",
+      "verdict": "PASS",
+      "duration": 0.18067018801230006,
+      "metrics": {
+        "tested_trajectories": 10000,
+        "theoretical_gamma": 0.083333,
+        "max_empirical_contraction_ratio": 0.083333,
+        "convergence_iterations": 14,
+        "final_fixed_point_divergence": 3.7769093408357435e-13
+      }
+    },
+    {
+      "suite_id": "SUITE-S3",
+      "name": "Phase Mirror Dissonance (PMD) Tripwire Gate",
+      "invariant": "INV-NS-033b",
+      "verdict": "PASS",
+      "duration": 0.1335280519851949,
+      "metrics": {
+        "tested_pairs": 10000,
+        "threshold_delta": 0.15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "discrimination_accuracy_percent": 100.0
+      }
+    },
+    {
+      "suite_id": "SUITE-S4",
+      "name": "Prime-89 Cantor-Abraxas Bijective Losslessness",
+      "invariant": "INV-NS-033c",
+      "verdict": "PASS",
+      "duration": 0.05249089599237777,
+      "metrics": {
+        "tested_pairs": 50000,
+        "coordinate_range": "[0, 5000]^2",
+        "max_encoded_token": 49980002,
+        "reconstruction_errors": 0,
+        "bijection_fidelity": "100.0%"
+      }
+    },
+    {
+      "suite_id": "SUITE-S5",
+      "name": "Prime-89 Six-Fold Attractor & tau=27 Delay Shift",
+      "invariant": "INV-NS-033c",
+      "verdict": "PASS",
+      "duration": 0.0007852519920561463,
+      "metrics": {
+        "attractor_steps": 1000,
+        "phase_alignment_score": 1.0,
+        "pas_threshold": 0.75,
+        "delay_shift_tau": 27,
+        "reconstruction_error": 0.0
+      }
+    },
+    {
+      "suite_id": "SUITE-S6",
+      "name": "End-to-End Throughput & Latency Scaling",
+      "invariant": "INV-NS-033a",
+      "verdict": "PASS",
+      "duration": 1.052174645010382,
+      "metrics": {
+        "scaling_rates": {
+          "100": {
+            "events": 100,
+            "rate_events_per_sec": 53705.23,
+            "duration_sec": 0.0019
+          },
+          "1000": {
+            "events": 1000,
+            "rate_events_per_sec": 53521.7,
+            "duration_sec": 0.0187
+          },
+          "10000": {
+            "events": 10000,
+            "rate_events_per_sec": 49278.38,
+            "duration_sec": 0.2029
+          },
+          "50000": {
+            "events": 50000,
+            "rate_events_per_sec": 62598.91,
+            "duration_sec": 0.7987
+          }
+        },
+        "p50_latency_us": 14.21,
+        "p95_latency_us": 28.86,
+        "p99_latency_us": 46.66,
+        "peak_throughput_events_per_sec": 62598.91
+      }
+    }
+  ]
+}

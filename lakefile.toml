@@ -1,0 +1,6 @@
+name = "prismagi-adrs"
+version = "0.1.0"
+defaultTargets = ["PrismAGIADRHost"]
+
+[[lean_lib]]
+name = "PrismAGIADRHost"

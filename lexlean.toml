@@ -1,0 +1,42 @@
+spec = "lexlean/project/1"
+name = "prismagi-adrs"
+language = "1.1"
+module_prefix = "PrismAGI.ADR"
+source_roots = ["src"]
+entrypoints = ["src/ADR0001.lex.tex", "src/ADR0002.lex.tex", "src/ADR0003.lex.tex", "src/ADR0004.lex.tex", "src/ADR0005.lex.tex", "src/ADR0006.lex.tex", "src/ADR0007.lex.tex", "src/ADR0008.lex.tex", "src/ADR0009.lex.tex", "src/ADR0010.lex.tex", "src/ADR0011.lex.tex", "src/ADR0012.lex.tex", "src/ADR0013.lex.tex", "src/ADR0014.lex.tex", "src/ADR0015.lex.tex", "src/ADR0016.lex.tex", "src/ADR0017.lex.tex", "src/ADR0018.lex.tex", "src/ADR0019.lex.tex", "src/ADR0020.lex.tex", "src/ADR0021.lex.tex", "src/ADR0022.lex.tex", "src/ADR0023.lex.tex", "src/ADR0024.lex.tex", "src/Foundation/Arch.lex.tex", "src/Foundation/Holo.lex.tex", "src/Foundation/Qual.lex.tex", "src/Foundation/Sec.lex.tex", "src/Main.lex.tex", "src/System.lex.tex"]
+build_root = "production"
+lockfile = "lexlean.lock"
+lean_workspace = "."
+lean_toolchain = "leanprover/lean4:v4.32.2"
+
+[[lexicon_source]]
+package = "lexlean.std.nat"
+kind = "builtin"
+
+[[lexicon_source]]
+package = "prism.arch"
+kind = "path"
+path = "language/prism.arch"
+
+[[lexicon_source]]
+package = "prism.qual"
+kind = "path"
+path = "language/prism.qual"
+
+[[lexicon_source]]
+package = "prism.sec"
+kind = "path"
+path = "language/prism.sec"
+
+[limits]
+max_file_bytes = 4194304
+max_total_source_bytes = 67108864
+max_primitive_atoms = 2000000
+max_token_lattice_edges = 4000000
+max_parse_states = 4000000
+max_ir_nodes = 2000000
+max_scope_depth = 1024
+max_import_depth = 128
+max_diagnostics = 256
+max_child_output_bytes = 16777216
+child_timeout_ms = 300000
