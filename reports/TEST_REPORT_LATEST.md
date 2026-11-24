@@ -1,7 +1,7 @@
 # Neuro-Symbolic 64-Bus & Prime Router LexLean/PrismPM Verification Report
 
 **Status**: ✅ PASSED  
-**Execution Timestamp**: `2026-11-24T19:58:31.340248+00:00`  
+**Execution Timestamp**: `2026-11-24T20:04:11.331085+00:00`  
 **Target Directory**: [`/run/media/multiplic/AGI/prismagi/mount/ROUTERS/neuro-symbolic`](file:///run/media/multiplic/AGI/prismagi/mount/ROUTERS/neuro-symbolic)  
 **Governing ADR**: [`ADR-0033`](file:///home/multiplic/adr/03_accepted/ADR-0033-neuro-symbolic-router-benchmark-test-harness-and-ci-cd.md)  
 **Lean Toolchain**: `leanprover/lean4:v4.32.2`  
@@ -31,15 +31,15 @@
 
 | Suite ID | Test Name | Target / Command | Result | Duration |
 | :--- | :--- | :--- | :--- | :--- |
-| TS-01 | Toolchain Pin & Runtime Environment | `lexlean --version, lean --version, lake --version, prismpm --version` | ✅ PASS | 0.230s |
-| TS-02 | Lean Lake Host Build & Hygiene | `lake build` | ✅ PASS | 0.158s |
-| TS-03 | LexLean Lock Parity & Canonical Configuration | `lexlean lock --check` | ✅ PASS | 0.109s |
-| TS-04 | Semantic IR AST & Module Type Check | `lexlean check` | ✅ PASS | 0.152s |
-| TS-05 | Lean 4 Kernel Formal Verification & Attestation Capture | `lexlean verify` | ✅ PASS | 45.724s |
+| TS-01 | Toolchain Pin & Runtime Environment | `lexlean --version, lean --version, lake --version, prismpm --version` | ✅ PASS | 0.241s |
+| TS-02 | Lean Lake Host Build & Hygiene | `lake build` | ✅ PASS | 0.161s |
+| TS-03 | LexLean Lock Parity & Canonical Configuration | `lexlean lock --check` | ✅ PASS | 0.162s |
+| TS-04 | Semantic IR AST & Module Type Check | `lexlean check` | ✅ PASS | 0.187s |
+| TS-05 | Lean 4 Kernel Formal Verification & Attestation Capture | `lexlean verify` | ✅ PASS | 47.212s |
 | TS-06 | Formal Mathematical Invariants & Regime Matrix Audit | `Audit all 30 formal modules for zero-sorry reflexivity` | ✅ PASS | 0.005s |
 | TS-07 | Build & Attestation Artifact Audit | `Audit production build and attestation tree` | ✅ PASS | 0.002s |
-| TS-08 | PrismPM Model Framework Compilation & Production Release | `prismpm check -p . && prismpm build -p .` | ✅ PASS | 1.733s |
-| TS-09 | Router Empirical Stress-Test & Scaling Benchmark | `python3 benchmark_neuro_symbolic_scaling.py` | ✅ PASS | 1.676s |
+| TS-08 | PrismPM Model Framework Compilation & Production Release | `prismpm check -p . && prismpm build -p .` | ✅ PASS | 2.041s |
+| TS-09 | Router Empirical Stress-Test & Scaling Benchmark | `python3 benchmark_neuro_symbolic_scaling.py` | ✅ PASS | 2.022s |
 
 ---
 

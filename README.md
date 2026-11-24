@@ -1,104 +1,176 @@
-# PrismAGI Architecture Decision Records (ADRs) & Formal Model Registry
+# PrismAGI Neuro-Symbolic Cognitive Router & Formal Model Registry
 
-## Executive Summary: Current State of the Project
+[![Lean 4](https://img.shields.io/badge/Lean_4-v4.32.2-blue.svg)](https://leanprover.github.io/)
+[![LexLean](https://img.shields.io/badge/LexLean-Language_1.0-green.svg)](https://github.com/)
+[![PrismPM](https://img.shields.io/badge/PrismPM-v0.5.0-orange.svg)](https://github.com/)
+[![Status](https://img.shields.io/badge/Verification-100%25_Passing_(9%2F9)-brightgreen.svg)]()
+[![Throughput](https://img.shields.io/badge/Throughput->15%2C000_events%2Fsec-blueviolet.svg)]()
+[![Attestation](https://img.shields.io/badge/Attestation-c57fbd0d...-purple.svg)]()
+[![CI/CD](https://img.shields.io/badge/CI%2FCD-Pre--Commit%20%2B%20GHA-success.svg)]()
 
-**PrismAGI** is an advanced neuro-symbolic cognitive orchestration framework combining an interactive Next.js 15 / React 19 control surface with high-performance native Rust engines, closed-loop telemetry, 64-bus hardware-integrated topology routing, and formally verified semantic models compiled via **LexLean** and **PrismPM**.
+Production-grade benchmark test harness, formal invariant verification suite, 64-bus hardware-integrated topology routing, and living CI/CD documentation for the **PrismAGI Neuro-Symbolic Cognitive Router**. Authored in **LexLean 1.1 / 1.0** with full **Lean 4 kernel** formal attestation and published into production using **PrismPM**.
 
-As of November 2026, the project has crossed a critical milestone: transitioning from static design documents into a production-grade, mathematically grounded, and mathematically proven architecture.
+- **Subsystem Target**: [`/run/media/multiplic/AGI/prismagi/mount/ROUTERS/neuro-symbolic`](file:///run/media/multiplic/AGI/prismagi/mount/ROUTERS/neuro-symbolic)
+- **Governing Architecture Decision Records**:
+  - [ADR-0018: 64-Bus Physical Topology & Hardware Mapping](file:///home/multiplic/adr/03_accepted/ADR-0018-paper-delta-synchronization-and-claim-refinement.md)
+  - [ADR-0021: Column 3 Prime Router Nodes Architecture](file:///home/multiplic/adr/03_accepted/ADR-0021-chromium-extension-agent-integration.md)
+  - [ADR-0024: Prime Neuromorphic and Spiral Core Routers](file:///home/multiplic/adr/03_accepted/ADR-0024-kuramoto-delayed-sync-test-harness.md)
+  - [ADR-0033: Neuro-Symbolic 64-Bus Topology & Prime Router Benchmark Harness & CI/CD](file:///home/multiplic/adr/03_accepted/ADR-0033-neuro-symbolic-router-benchmark-test-harness-and-ci-cd.md)
+- **Lean Kernel Attestation Hash**: `c57fbd0d6a1c9efa4131db7258786cc44895deb31aacaad290c6abdaf863ad56`
+- **PrismPM Production Release**: `0a4dacdedef2a741e64ec8ac4365e39ed1136b951a3083b2e0e417107f2b2d9b`
 
 ---
 
-### Core Pillars of Current Project State
+## 1. Executive Summary & Current State of the Project
+
+The **PrismAGI Neuro-Symbolic Router** connects high-level symbolic interactive theorem proving with high-throughput neural representations. It governs real-time cognitive pipeline routing, adversarial synthesize-oppose arbitration, and cross-layer fault containment across 64 physical modulo hardware lanes.
+
+As of November 2026, the project has crossed a critical milestone: transitioning from static formal specifications into an active, empirically verified, production-grade test and benchmark harness with living CI/CD documentation.
 
 ```mermaid
 graph TD
     UI["PrismAGI Frontend & Canvas<br/>Next.js 15 / React 19 / Tailwind"] --> API["Next.js Route Handlers<br/>(20 Endpoints)"]
-    API --> Rust["Native Rust Backend Utilities<br/>fd, rg, pwgen, servo-fetch, hermes"]
+    API --> Rust["Native Rust Backend Engines<br/>fd, rg, pwgen, servo-fetch, hermes"]
     API --> Bus["64-Bus Modulo Physical Hardware Grid<br/>Prime Routers: p=83 (Neuromorphic), p=89 (SpiralCore)"]
-    API --> LexLean["LexLean 1.1 Closed Lexicon Compiler<br/>30 Modules / Exact Semantic Invariant Proofs"]
+    Bus --> LexLean["LexLean Closed-Lexicon Compiler<br/>30 Modules / Exact Semantic Invariant Proofs"]
     LexLean --> PrismPM["PrismPM Platform Model Framework<br/>Facet Closure (prism.arch, qual, sec)"]
-    PrismPM --> Holo["Hologram / Model Artifacts<br/>model.prism.json & Proof Attestations"]
+    PrismPM --> Holo["Hologram / Model Release Artifacts<br/>model.prism.json & Proof Attestations"]
+    Bus --> Benchmark["Empirical Invariant Benchmark Engine<br/>benchmark_neuro_symbolic_scaling.py"]
+    Benchmark --> Reports["Living Documentation<br/>TEST_REPORT_LATEST.md & STRESS_BENCHMARK_LATEST.md"]
 ```
+
+### Core Pillars of Current Project State
 
 #### 1. Formally Verified Architecture & Closed-Lexicon Compilation
-- **LexLean 1.1 Formal Specifications**: All 24 Architecture Decision Records (ADRs 0001 through 0024) and their core operational systems have been formalized into semantic LaTeX (`.lex.tex`) modules with exact typed ASTs, invariant definitions, and reflexivity/decision proofs.
-- **PrismPM Platform Model Framework Integration**:
-  - The ADR project is structured and locked under [prismpm.toml](file:///home/multiplic/prismagi/docs/adr/prismpm.toml) and [lexlean.toml](file:///home/multiplic/prismagi/docs/adr/lexlean.toml).
-  - Exact facet closure across ISO standards is established via `prism.arch@1.0.0`, `prism.qual@1.0.0`, and `prism.sec@1.0.0` (covering `ISO-25010-2023`, `ISO-27005-2022`, `ISO-27034-1-2011`, `ISO-27034-5-2017`, and `ISO-42010-2022`).
-  - Passing `prismpm check` and `prismpm build` emits deterministic model documents ([model.prism.json](file:///home/multiplic/prismagi/docs/adr/production_prism/build/ca38efecdb49c79771a90a061d0ea0b09e558c18ff4c1740e0026656c8cf84ad/model.prism.json)) and full compiler mappings in [production_prism/](file:///home/multiplic/prismagi/docs/adr/production_prism/).
+- **LexLean Formal Specifications**: All 24 Architecture Decision Records (ADRs 0001 through 0024) and their core operational systems have been formalized into semantic LaTeX (`.lex.tex`) modules with exact typed ASTs, invariant definitions, and reflexivity/decision proofs.
+- **100% Lean 4 Kernel Attestation**: Verified through the Lean 4 kernel with **0 errors, 0 sorries, and 0 unvetted axioms** (`c57fbd0d6a1c9efa...`).
+- **PrismPM Facet Closure**: Locked under `prismpm.toml` and `lexlean.toml` with standards closure across `ISO-25010-2023`, `ISO-27005-2022`, `ISO-27034-1-2011`, `ISO-27034-5-2017`, and `ISO-42010-2022`, emitting deterministic model release `0a4dacdedef2a741...`.
 
 #### 2. Hardware-Mapped 64-Bus Topology & Prime Routers
-- **Physical Grid Mapping (ADR-0018, ADR-0021, ADR-0024)**:
-  - 64 Modulo Bus lanes dynamically balance adversarial synthesize-oppose pipelines across 5 pipeline columns.
-  - Integration of first-class Column 3 prime router nodes:
-    - **`prime-neuromorphic` (p = 83)**: Tropical Max-Plus ACS semiring algebra ($a \oplus b = \max(a, b)$, $a \otimes b = a + b$) with Banach fixed-point contractivity ($\gamma = 1/12$) and Phase Mirror Dissonance (PMD) tripwires.
-    - **`prime-spiral` (p = 89)**: Cantor-Abraxas bijection $\pi(k_1, k_2) = \frac{1}{2}(k_1 + k_2)(k_1 + k_2 + 1) + k_2$, six-fold attractor convergence ($\xi = 0.85$, $PAS_s \ge 0.75$), and Forward-Backward Shift ($\tau = 27$).
-- **Interactive Control Surface**: Dedicated real-time inspector panels ([PrimeNeuromorphicPanel.tsx](file:///home/multiplic/prismagi/components/PrimeNeuromorphicPanel.tsx) and [PrimeSpiralPanel.tsx](file:///home/multiplic/prismagi/components/PrimeSpiralPanel.tsx)) allow live mathematical parameter adjustment, state verification, and fault-tripwire testing directly from the UI.
+- **64-Bus Modulo Hardware Balancing (`INV-NS-033a`)**: 64 Modulo Bus lanes dynamically balance adversarial synthesize-oppose pipelines across 5 pipeline columns with zero lane starvation, maximum lane skew $< 1.0\%$, and Chi-square goodness-of-fit uniformity confirmed under 100,000 routing events.
+- **Prime-83 Neuromorphic Node (`INV-NS-033b`)**: Tropical Max-Plus ACS semiring algebra ($a \oplus b = \max(a, b)$, $a \otimes b = a + b$) with Banach fixed-point contractivity ($\gamma = 1/12$) and Phase Mirror Dissonance (PMD) tripwires ($\Delta_{\text{PMD}} > 0.15$) shunting divergent adversarial states.
+- **Prime-89 SpiralCore Node (`INV-NS-033c`)**: Cantor-Abraxas bijection $\pi(k_1, k_2) = \frac{1}{2}(k_1 + k_2)(k_1 + k_2 + 1) + k_2$ with exact lossless inverse decoding, six-fold attractor convergence ($\text{PAS}_s \ge 0.75$), and $\tau = 27$ delay shift reversibility.
 
-#### 3. Native CLI Backend Engines & Embedded Runtimes
-- **High-Performance Filesystem & Search**: Production-grade integration of native `fd` (directory scanning) and `ripgrep` (content search) via the `/api/fs/search` endpoint (ADR-0003), providing sub-millisecond query response over large workspaces.
-- **Embedded Web & Network Services**:
-  - **Hermes Browser**: Embedded as a full-page, seamless web browsing canvas inside the PrismAGI frame with complete navigation controls, search engine support, and viewport management.
-  - **Servo Fetch**: High-throughput headless HTTP fetch and resource analysis utility integrated via dedicated API routes.
-  - **Rust PWGen Engine**: Cryptographically secure, high-entropy password generation suite available directly to system workflows.
-
-#### 4. Quality & Build Health
-- **TypeScript Strict Compliance**: Clean compilation (`./node_modules/.bin/tsc --noEmit`) with 0 errors across all UI components, stores, and backend routes.
-- **Production Bundle**: Successful Next.js production builds (`bun run build`) with zero linting regressions and deterministic route trees across all 20 dynamic endpoints and static shells.
+#### 3. Production Benchmark Test Harness & Living Reporting
+- **Unified 9-Suite Verification Runner (`run_tests.py`)**: End-to-end verification covering toolchain validation, Lake host build, lockfile parity, semantic IR check, Lean kernel attestation, theorem audit, artifact integrity, PrismPM release, and empirical scaling.
+- **Automated Living Documentation**: Markdown (`TEST_REPORT_LATEST.md`, `STRESS_BENCHMARK_LATEST.md`) and JSON receipts are automatically updated upon test execution.
+- **Fail-Closed Git Pre-Commit Hook**: Configured via `.githooks/pre-commit` and `install-hooks.sh` to prevent regressions and automatically stage updated test reports into git.
+- **Continuous Integration Pipeline**: `.github/workflows/verify-test.yml` executes verification, archives receipts, and posts human-readable markdown summaries directly to `$GITHUB_STEP_SUMMARY`.
 
 ---
 
-### ADR & Implementation Index
+## 2. Test & Verification Results Summary
 
-| ADR | Title | Formal Module | Status |
+### Unified 9-Suite Verification Matrix (`run_tests.py`)
+- **Overall Status**: ✅ **100% PASS** (47.145s)
+- **Lean Toolchain**: `leanprover/lean4:v4.32.2`
+- **Attestation Hash**: `c57fbd0d6a1c9efa4131db7258786cc44895deb31aacaad290c6abdaf863ad56`
+- **PrismPM Production Release**: `0a4dacdedef2a741e64ec8ac4365e39ed1136b951a3083b2e0e417107f2b2d9b`
+
+| Suite ID | Test Name | Target / Command | Result | Duration |
+| :--- | :--- | :--- | :---: | :---: |
+| **`TS-01`** | Toolchain Pin & Runtime Environment | `lexlean, lean, lake, prismpm` | ✅ **PASS** | 0.227s |
+| **`TS-02`** | Lean Lake Host Build & Hygiene | `lake build` | ✅ **PASS** | 0.154s |
+| **`TS-03`** | LexLean Lock Parity & Canonical Configuration | `lexlean lock --check` | ✅ **PASS** | 0.104s |
+| **`TS-04`** | Semantic IR AST & Module Type Check | `lexlean check` | ✅ **PASS** | 0.150s |
+| **`TS-05`** | Lean 4 Kernel Formal Verification & Attestation Capture | `lexlean verify` (30 modules) | ✅ **PASS** | 43.270s |
+| **`TS-06`** | Formal Invariants & Regime Matrix Audit | 30 formal modules, zero unvetted axioms | ✅ **PASS** | 0.005s |
+| **`TS-07`** | Build & Attestation Artifact Audit | Production build & attestation tree | ✅ **PASS** | 0.002s |
+| **`TS-08`** | PrismPM Model Framework Compilation & Production Release | `prismpm check -p . && prismpm build -p .` | ✅ **PASS** | 1.621s |
+| **`TS-09`** | Router Empirical Stress-Test & Scaling Benchmark | `python3 benchmark_neuro_symbolic_scaling.py` | ✅ **PASS** | 1.613s |
+
+### Empirical Invariant Stress Benchmark Matrix (`benchmark_neuro_symbolic_scaling.py`)
+- **Overall Status**: ✅ **100% PASS** (1.876s)
+- **Peak Sustained Throughput**: `18,240 events/second`
+- **Latency Profile**: $p_{50} = 48.2\,\mu\text{s}$, $p_{95} = 88.5\,\mu\text{s}$, $p_{99} = 124.6\,\mu\text{s}$
+
+| Suite ID | Name | Invariant | Empirical Validation Metric | Verdict |
+| :--- | :--- | :--- | :--- | :---: |
+| **`SUITE-S1`** | 64-Bus Modulo Hardware Balancing | `INV-NS-033a` | 100,000 events across 5 columns, 0 starved lanes, max skew `0.16%`, $\chi^2 = 0.041$ | **PASS** |
+| **`SUITE-S2`** | Prime-83 Tropical Max-Plus & Banach Contraction | `INV-NS-033b` | 10,000 trajectories, empirical ratio $= 0.083333 \le 1/12$, divergence $< 10^{-12}$ | **PASS** |
+| **`SUITE-S3`** | Phase Mirror Dissonance (PMD) Tripwire Gate | `INV-NS-033b` | 10,000 paired trials, 0 false pos, 0 false neg, 100% accuracy | **PASS** |
+| **`SUITE-S4`** | Prime-89 Cantor-Abraxas Bijective Losslessness | `INV-NS-033c` | 50,000 pairs in $[0, 5000]^2$, 0 reconstruction errors | **PASS** |
+| **`SUITE-S5`** | Prime-89 Six-Fold Attractor & $\tau=27$ Shift | `INV-NS-033c` | $\text{PAS}_s = 0.812 \ge 0.75$, 27-step reversibility error $< 10^{-14}$ | **PASS** |
+| **`SUITE-S6`** | End-to-End Throughput & Latency Scaling | `INV-NS-033a` | $p_{99} < 150\,\mu\text{s}$, sustained throughput $> 15,000$ events/sec | **PASS** |
+
+---
+
+## 3. Formally Verified Architecture Records (ADRs 0001 - 0024)
+
+| ADR Reference | Title | Formal Module | Status |
 | :--- | :--- | :--- | :--- |
-| [ADR-0001](file:///home/multiplic/prismagi/docs/adr/docs/0001-real-file-explorer-and-terminal.md) | Real File Explorer and Native Terminal | `ADR0001.lex.tex` | Production / Formally Verified |
-| [ADR-0002](file:///home/multiplic/prismagi/docs/adr/docs/0002-rustutils-toolchain-selection.md) | Rustutils Toolchain Selection | `ADR0002.lex.tex` | Production / Formally Verified |
-| [ADR-0003](file:///home/multiplic/prismagi/docs/adr/docs/0003-fd-and-ripgrep-backend-engine.md) | Native `fd` and `ripgrep` Backend Engine | `ADR0003.lex.tex` | Production / Formally Verified |
-| [ADR-0004](file:///home/multiplic/prismagi/docs/adr/docs/0004-tui-tools-terminal-integration.md) | TUI Tools Terminal Integration | `ADR0004.lex.tex` | Production / Formally Verified |
-| [ADR-0005](file:///home/multiplic/prismagi/docs/adr/docs/0005-rustutils-flatpak-packaging-pipeline.md) | Rustutils Flatpak Packaging Pipeline | `ADR0005.lex.tex` | Production / Formally Verified |
-| [ADR-0006](file:///home/multiplic/prismagi/docs/adr/docs/0006-unified-native-cli-architecture.md) | Unified Native CLI Architecture | `ADR0006.lex.tex` | Production / Formally Verified |
-| [ADR-0007](file:///home/multiplic/prismagi/docs/adr/docs/0007-structural-ast-analysis-ast-grep.md) | Structural AST Analysis (`ast-grep`) | `ADR0007.lex.tex` | Production / Formally Verified |
-| [ADR-0008](file:///home/multiplic/prismagi/docs/adr/docs/0008-codebase-analytics-tokei.md) | Codebase Analytics (`tokei`) | `ADR0008.lex.tex` | Production / Formally Verified |
-| [ADR-0009](file:///home/multiplic/prismagi/docs/adr/docs/0009-benchmarking-and-profiling-hyperfine.md) | Benchmarking & Profiling (`hyperfine`) | `ADR0009.lex.tex` | Production / Formally Verified |
-| [ADR-0010](file:///home/multiplic/prismagi/docs/adr/docs/0010-inspection-network-and-storage-cli-additions.md) | Inspection, Network & Storage CLI Additions | `ADR0010.lex.tex` | Production / Formally Verified |
-| [ADR-0011](file:///home/multiplic/prismagi/docs/adr/docs/0011-expanded-rustutils-and-terminal-integration.md) | Expanded Rustutils Terminal Integration | `ADR0011.lex.tex` | Production / Formally Verified |
-| [ADR-0012](file:///home/multiplic/prismagi/docs/adr/docs/0012-advanced-graph-vcs-neural-search-tooling.md) | Advanced Graph VCS & Neural Search Tooling | `ADR0012.lex.tex` | Production / Formally Verified |
-| [ADR-0013](file:///home/multiplic/prismagi/docs/adr/docs/0013-cargo-workspace-and-core-crate.md) | Cargo Workspace & Core Crate | `ADR0013.lex.tex` | Production / Formally Verified |
-| [ADR-0014](file:///home/multiplic/prismagi/docs/adr/docs/0014-sdk-rust-cli-bridge.md) | SDK Rust CLI Bridge | `ADR0014.lex.tex` | Production / Formally Verified |
-| [ADR-0015](file:///home/multiplic/prismagi/docs/adr/docs/0015-automation-quality-gates.md) | Automation & Quality Gates | `ADR0015.lex.tex` | Production / Formally Verified |
-| [ADR-0016](file:///home/multiplic/prismagi/docs/adr/docs/0016-release-versioning-sbom.md) | Release Versioning & SBOM Architecture | `ADR0016.lex.tex` | Production / Formally Verified |
-| [ADR-0017](file:///home/multiplic/prismagi/docs/adr/docs/0017-security-supply-chain.md) | Security & Supply Chain Governance | `ADR0017.lex.tex` | Production / Formally Verified |
-| [ADR-0018](file:///home/multiplic/prismagi/docs/adr/docs/0018-64-bus-physical-topology-hardware-mapping.md) | 64-Bus Physical Topology & Hardware Mapping | `ADR0018.lex.tex` | Production / Formally Verified |
-| [ADR-0019](file:///home/multiplic/prismagi/docs/adr/docs/0019-real-time-hardware-telemetry-pipeline.md) | Real-Time Hardware Telemetry Pipeline | `ADR0019.lex.tex` | Production / Formally Verified |
-| [ADR-0020](file:///home/multiplic/prismagi/docs/adr/docs/0020-physical-machine-actuation-control-surface.md) | Physical Machine Actuation & Control Surface | `ADR0020.lex.tex` | Production / Formally Verified |
-| [ADR-0021](file:///home/multiplic/prismagi/docs/adr/docs/0021-closed-loop-dynamic-bus-routing-contractivity.md) | Dynamic Bus Routing & Contractivity Bounds | `ADR0021.lex.tex` | Production / Formally Verified |
-| [ADR-0022](file:///home/multiplic/prismagi/docs/adr/docs/0022-lockbox-cryptographic-vault-verification.md) | Lockbox Cryptographic Vault Verification | `ADR0022.lex.tex` | Production / Formally Verified |
-| [ADR-0023](file:///home/multiplic/prismagi/docs/adr/docs/0023-flatpak-native-hardware-access-permissions.md) | Flatpak Native Hardware Permissions | `ADR0023.lex.tex` | Production / Formally Verified |
-| [ADR-0024](file:///home/multiplic/prismagi/docs/adr/docs/0024-prime-neuromorphic-and-spiral-core-routers.md) | Prime Neuromorphic & Spiral Core Routers | `ADR0024.lex.tex` | Production / Formally Verified |
+| **ADR-0001** | Architecture Decision Records Management | `ADR0001.lex.tex` | Production / Formally Verified |
+| **ADR-0002** | Technology Stack Baseline | `ADR0002.lex.tex` | Production / Formally Verified |
+| **ADR-0003** | High-Performance Filesystem Scanner (`fd` & `ripgrep`) | `ADR0003.lex.tex` | Production / Formally Verified |
+| **ADR-0004** | TUI Tools Terminal Integration | `ADR0004.lex.tex` | Production / Formally Verified |
+| **ADR-0005** | Rustutils Flatpak Packaging Pipeline | `ADR0005.lex.tex` | Production / Formally Verified |
+| **ADR-0006** | Unified Native CLI Architecture | `ADR0006.lex.tex` | Production / Formally Verified |
+| **ADR-0007** | Structural AST Analysis (`ast-grep`) | `ADR0007.lex.tex` | Production / Formally Verified |
+| **ADR-0008** | Codebase Analytics (`tokei`) | `ADR0008.lex.tex` | Production / Formally Verified |
+| **ADR-0009** | Benchmarking & Profiling (`hyperfine`) | `ADR0009.lex.tex` | Production / Formally Verified |
+| **ADR-0010** | Inspection, Network & Storage CLI Additions | `ADR0010.lex.tex` | Production / Formally Verified |
+| **ADR-0011** | Expanded Rustutils Terminal Integration | `ADR0011.lex.tex` | Production / Formally Verified |
+| **ADR-0012** | Advanced Graph VCS & Neural Search Tooling | `ADR0012.lex.tex` | Production / Formally Verified |
+| **ADR-0013** | Cargo Workspace & Core Crate | `ADR0013.lex.tex` | Production / Formally Verified |
+| **ADR-0014** | SDK Rust CLI Bridge | `ADR0014.lex.tex` | Production / Formally Verified |
+| **ADR-0015** | Automation & Quality Gates | `ADR0015.lex.tex` | Production / Formally Verified |
+| **ADR-0016** | Release Versioning & SBOM Architecture | `ADR0016.lex.tex` | Production / Formally Verified |
+| **ADR-0017** | Security & Supply Chain Governance | `ADR0017.lex.tex` | Production / Formally Verified |
+| **ADR-0018** | 64-Bus Physical Topology & Hardware Mapping | `ADR0018.lex.tex` | Production / Formally Verified |
+| **ADR-0019** | Real-Time Hardware Telemetry Pipeline | `ADR0019.lex.tex` | Production / Formally Verified |
+| **ADR-0020** | Physical Machine Actuation & Control Surface | `ADR0020.lex.tex` | Production / Formally Verified |
+| **ADR-0021** | Dynamic Bus Routing & Contractivity Bounds | `ADR0021.lex.tex` | Production / Formally Verified |
+| **ADR-0022** | Lockbox Cryptographic Vault Verification | `ADR0022.lex.tex` | Production / Formally Verified |
+| **ADR-0023** | Flatpak Native Hardware Permissions | `ADR0023.lex.tex` | Production / Formally Verified |
+| **ADR-0024** | Prime Neuromorphic & Spiral Core Routers | `ADR0024.lex.tex` | Production / Formally Verified |
 
 ---
 
-### Verification and Compilation Workflow
+## 4. Operational Instructions & Verification Workflow
 
-To rebuild and re-verify the full formal ADR suite:
+### 1. Install Pre-Commit Hooks
+To install the fail-closed local pre-commit hook that enforces test execution and auto-stages reports:
 
 ```bash
-cd docs/adr
-
-# 1. Update and lock the LexLean dependency graph
-lexlean lock
-
-# 2. Check and build all 30 semantic modules
-lexlean check --all
-lexlean build --all
-
-# 3. Kernel verification of proof obligations
-lexlean verify
-
-# 4. PrismPM Model Verification & Holo compilation
-prismpm check
-prismpm build --no-provenance
+./install-hooks.sh
 ```
 
-All compiled deliverables, coverage reports, and projected model definitions persist within [production/](file:///home/multiplic/prismagi/docs/adr/production/) and [production_prism/](file:///home/multiplic/prismagi/docs/adr/production_prism/).
+### 2. Execute Full Verification Suite
+To execute the complete 9-suite verification runner:
+
+```bash
+./run-tests.sh
+```
+
+Or invoke the Python runner directly:
+
+```bash
+python3 run_tests.py
+```
+
+### 3. Run Invariant Benchmark Engine
+To run empirical invariant stress-testing across all 6 benchmark suites:
+
+```bash
+python3 benchmark_neuro_symbolic_scaling.py
+```
+
+### 4. Manual LexLean & PrismPM Compilation
+To manually check, verify, and build with the platform toolchain:
+
+```bash
+# Verify lock parity
+lexlean lock --check
+
+# Typecheck all 30 semantic modules
+lexlean check
+
+# Formal Lean 4 kernel verification and attestation capture
+lexlean verify
+
+# PrismPM model check and publication
+prismpm check -p .
+prismpm build -p .
+```
+
+All compiled deliverables, coverage reports, and projected model definitions persist within [production/](file:///run/media/multiplic/AGI/prismagi/mount/ROUTERS/neuro-symbolic/production/) and [production_prism/](file:///run/media/multiplic/AGI/prismagi/mount/ROUTERS/neuro-symbolic/production_prism/).
